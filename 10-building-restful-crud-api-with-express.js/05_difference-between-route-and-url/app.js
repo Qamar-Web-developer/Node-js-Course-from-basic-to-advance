@@ -14,21 +14,21 @@ app.get("/login", (req, res) => {
   res.end("Logged In");
 });
 
-app.post("/", (req, res) => {
-  res.end("Post Home Route");
-});
+// app.post("/", (req, res) => {
+//   res.end("Post Home Route");
+// });
 
-app.put("/", (req, res) => {
-  res.end("Put Home Route");
-});
+// app.put("/", (req, res) => {
+//   res.end("Put Home Route");
+// });
 
-app.patch("/", (req, res) => {
-  res.end("Patch Home Route");
-});
+// app.patch("/", (req, res) => {
+//   res.end("Patch Home Route");
+// });
 
-app.delete("/", (req, res) => {
-  res.end("Delete Home Route");
-});
+// app.delete("/", (req, res) => {
+//   res.end("Delete Home Route");
+// });
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
