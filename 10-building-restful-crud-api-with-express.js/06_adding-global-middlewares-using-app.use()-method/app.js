@@ -12,11 +12,11 @@ app.use((req, res, next) => {
   });
 });
 
-app.use(express.json());
+// app.use(express.json());
 
-const jsonParser = express.json();
+// const jsonParser = express.json();
 
-console.log(jsonParser);
+// console.log(jsonParser);
 
 app.get("/", (req, res) => {
   console.log(req.url);
