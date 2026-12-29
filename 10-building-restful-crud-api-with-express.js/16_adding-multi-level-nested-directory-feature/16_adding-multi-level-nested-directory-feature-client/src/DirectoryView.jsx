@@ -2,13 +2,21 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 function DirectoryView() {
-  const BASE_URL = "http://192.168.0.105:4000";
+  const BASE_URL = "http://localhost:4000";
   const [directoryItems, setDirectoryItems] = useState([]);
+  const [newDirName, setNewDirName] = useState("");
   const [progress, setProgress] = useState(0);
   const [newFilename, setNewFilename] = useState("");
   const { "*": dirPath } = useParams();
-  console.log(dirPath);
 
+  async function handleDirNameChange() {
+       const response = await fetch(`${BASE_URL}/file${dirPath ? "/" + dirPath : ""}/${newDirName}`, {
+      method: "POST",
+    });
+    const data = await response.text();
+    console.log(data);
+    getDirectoryItems();
+  }
   async function getDirectoryItems() {
     const response = await fetch(`${BASE_URL}/directory/${dirPath}`);
     const data = await response.json();
@@ -75,6 +83,8 @@ function DirectoryView() {
         value={newFilename}
       />
       <p>Progress: {progress}%</p>
+      <input type="text" onChange={(e) => setNewDirName(e.target.value)} value={newDirName} />
+      <button onClick={handleDirNameChange}>Submit</button>
       {directoryItems.map(({ name, isDirectory }, i) => (
         <div key={i}>
           {name} {isDirectory && <Link to={`./${name}`}>Open</Link>}

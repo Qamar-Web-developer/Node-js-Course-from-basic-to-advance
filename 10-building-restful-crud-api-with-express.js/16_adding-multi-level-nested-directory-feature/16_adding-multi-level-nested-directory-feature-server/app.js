@@ -1,6 +1,6 @@
 import express from "express";
 import { createWriteStream } from "fs";
-import { readdir, rename, rm, stat } from "fs/promises";
+import { readdir, rename, rm, stat,mkdir } from "fs/promises";
 import cors from "cors";
 
 const app = express();
@@ -19,6 +19,13 @@ app.get("/directory/?*", async (req, res) => {
     resData.push({ name: item, isDirectory: stats.isDirectory() });
   }
   res.json(resData);
+});
+//create directory
+app.post("/file/*", async (req, res) => {
+  const { 0: dirname } = req.params;
+  const fullDirPath = `./storage/${dirname ? dirname : ""}`;
+  await mkdir(fullDirPath, { recursive: true });
+  res.json({ message: "Directory Created" });
 });
 
 // Create

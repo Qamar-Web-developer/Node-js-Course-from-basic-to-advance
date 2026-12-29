@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function DirectoryView() {
   const BASE_URL = "http://192.168.18.96:4000";
@@ -74,9 +75,10 @@ function DirectoryView() {
       <p>Progress: {progress}%</p>
       {directoryItems.map(({ name, isDirectory }, i) => (
         <div key={i}>
-          {name} {isDirectory && <a href={`./${name}`}>Open</a>}
+          {name} {isDirectory && <Link to={`./${name}`}>Open</Link>}
           {!isDirectory && (
-            <a href={`${BASE_URL}/files/${name}?action=open`}>Open</a>
+            <a href={`${BASE_URL}/files/${dirPath}/${name}?action=open`}>Open</a>
+            
           )}{" "}
           {!isDirectory && (
             <a href={`${BASE_URL}/files/${name}?action=download`}>Download</a>
@@ -92,6 +94,7 @@ function DirectoryView() {
           </button>
           <br />
         </div>
+
       ))}
     </>
   );
